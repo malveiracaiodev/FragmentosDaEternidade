@@ -75,7 +75,36 @@ De repente, com um rugido ensurdecedor, uma onda colossal se ergueu, revelando u
 
 E então o dragão olhou para eles e questionou: "Estão em busca do meu poder, meros mortais?". E então os três ficaram em silêncio por um momento, até que Caleb disse: "Não estou atrás de poder, só quero saber quem eu sou". Kylo então deixou sua posição de batalha e baixou sua katana. "Nós não estamos atrás de poder, nós estamos atrás da liberdade, porque um mundo sem liberdade está numa falsa paz. Quero libertar o povo desse governo totalitário".
 
-{media:confronto-e-motivacoes}`,
+{media:confronto-e-motivacoes}
+
+Então o dragão olhou bem para Caleb e depois olhou para as mãos dele, que estavam em chamas, e disse: "É incrível como nós tenhamos nos encontrados tão cedo, Fragmento Ômega Azul. Vejo que realmente não estão atrás do meu poder, mas lhe digo que o destino de vocês está em meio a um turbilhão de bagunça". Riu o dragão. Depois o dragão voltou para o mar, mergulhou e desapareceu.
+
+{media:fragmento-omega-azul}
+
+— Como...? — murmurou Kylo, atônito. — Fragmento ômega azul?
+— Eu não sei... foi impulsivo... — respondeu Caleb, confuso.
+As chamas voltaram a envolver suas mãos, dançando como se tivessem vontade própria. Kylo, empolgado, tirou do bolso um objeto estranho, parecido com uma bússola.
+— E nem aparece no radar... — disse, animado.
+
+{media:chamas-e-bussola}
+
+— Radar? — Caleb franziu o cenho.
+— Isso detecta o uso de poder não autorizado. Deveria mostrar sua marca registrada pelo selo e indicar sua localização. Mas você não aparece. — Kylo sorriu, quase incrédulo.
+
+{media:radar-sem-sinal}
+
+— Você pode ser nossa arma secreta!
+Caleb se afastou, perturbado pelas revelações. Kylo, por outro lado, não conseguia esconder o entusiasmo. O tempo começou a se abrir, revelando o pôr do sol alaranjado atrás das nuvens. Caleb lembrou do livro que havia pego na biblioteca e o abriu.
+Na capa lia-se: “Contos de uma liberdade perdida”.
+Logo abaixo, um rabisco dizia: “Não há paz sem liberdade.”
+
+{media:por-do-sol-e-livro}
+
+O livro narrava histórias de um mundo onde cada país tinha suas próprias leis, mas a liberdade era maior e a paz verdadeira. Onde havia luz, surgiam trevas; e onde havia trevas, a luz podia nascer para iluminar o mundo.
+Caleb fechou o livro, pensativo.
+— Talvez se eu trilhar esse caminho, possa encontrar alguma resposta... — murmurou.
+
+{media:encerramento-cena3}`,
       media: [
         {
           id: "rumo-norte-ceu",
@@ -106,6 +135,31 @@ E então o dragão olhou para eles e questionou: "Estão em busca do meu poder, 
           id: "confronto-e-motivacoes",
           type: "video",
           src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video6.mp4",
+        },
+        {
+          id: "fragmento-omega-azul",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video7.mp4",
+        },
+        {
+          id: "chamas-e-bussola",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video8.mp4",
+        },
+        {
+          id: "radar-sem-sinal",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video9.mp4",
+        },
+        {
+          id: "por-do-sol-e-livro",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video10.mp4",
+        },
+        {
+          id: "encerramento-cena3",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video11.mp4",
         },
       ],
     },
