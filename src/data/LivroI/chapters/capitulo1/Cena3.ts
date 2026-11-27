@@ -63,7 +63,19 @@ Caleb fechou levemente a mão. As chamas azuis surgiram por um único segundo e 
 
 — Eu não concordei com isso. O mundo não precisa de controle absoluto; precisa de escolha. Se alguém nasce com um poder como o seu… então tem o direito de usá-lo.
 
-{media:proibicao-e-chamas}`,
+{media:proibicao-e-chamas}
+
+Em meio a conversa, os dois sentiram no ar uma sensação estranha, um aperto, como uma pressão que os fez ficarem apreensivos.
+
+{media:pressao-no-ar}
+
+De repente, com um rugido ensurdecedor, uma onda colossal se ergueu, revelando um enorme dragão roxo, com as escamas brilhantes refletindo a luz fraca do céu. Seus olhos faiscavam com fúria. Kylo então sacou a sua katana e gritou para Caleb: "Prepare-se!". Mas, ao olhar para Caleb, viu algo que o deixou perplexo. As mãos de Caleb estavam em volta das chamas azuis novamente, mas elas estavam tensas e aumentavam cada vez mais.
+
+{media:surgimento-dragao-roxo}
+
+E então o dragão olhou para eles e questionou: "Estão em busca do meu poder, meros mortais?". E então os três ficaram em silêncio por um momento, até que Caleb disse: "Não estou atrás de poder, só quero saber quem eu sou". Kylo então deixou sua posição de batalha e baixou sua katana. "Nós não estamos atrás de poder, nós estamos atrás da liberdade, porque um mundo sem liberdade está numa falsa paz. Quero libertar o povo desse governo totalitário".
+
+{media:confronto-e-motivacoes}`,
       media: [
         {
           id: "rumo-norte-ceu",
@@ -79,6 +91,21 @@ Caleb fechou levemente a mão. As chamas azuis surgiram por um único segundo e 
           id: "proibicao-e-chamas",
           type: "video",
           src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video3.mp4",
+        },
+        {
+          id: "pressao-no-ar",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video4.mp4",
+        },
+        {
+          id: "surgimento-dragao-roxo",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video5.mp4",
+        },
+        {
+          id: "confronto-e-motivacoes",
+          type: "video",
+          src: "https://github.com/malveiracaiodev/FragmentosDaEternidade/releases/download/Cap1Videos/Cap1cena3video6.mp4",
         },
       ],
     },
