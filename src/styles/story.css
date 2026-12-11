@@ -1,162 +1,215 @@
 /* =====================================
-   PÁGINA PRINCIPAL DA HISTÓRIA
+   SELETOR HORIZONTAL DE LIVROS
 ===================================== */
 
-.story-page-container {
-    width: 100%;
-    max-width: 100vw;
-    min-height: calc(100vh - 70px);
-    padding: 20px 20px 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    box-sizing: border-box;
-    overflow-x: hidden;
-    background: radial-gradient(
-        circle at top,
-        #123047,
-        #05080d 70%
-    );
-    color: white;
-}
-
-/* =====================================
-   CABEÇALHO DO GUIA
-===================================== */
-
-.chapter-guide-header {
+.books-horizontal-bar {
     width: 100%;
     max-width: 1100px;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+}
+
+.books-horizontal-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.book-pill-btn {
+    flex: 0 0 auto;
+    min-width: 210px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    background: rgba(11, 22, 34, 0.75);
+    color: white;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
 }
 
-.chapter-guide-header h1 {
-    margin: 0 0 10px;
-    font-size: 2.2rem;
+.book-pill-btn span {
+    font-size: 0.75rem;
+    color: #9adfff;
+    letter-spacing: 0.5px;
+}
+
+.book-pill-btn strong {
+    font-size: 1.05rem;
     color: white;
 }
 
-.chapter-guide-header p {
-    margin: 0;
-    color: #9adfff;
+.book-pill-btn.active {
+    border-color: cyan;
+    background: rgba(0, 255, 255, 0.12);
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.25);
+}
+
+.book-pill-btn.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 /* =====================================
-   WIDGETS DE LIVROS E CAPÍTULOS
+   CARROSSEL HORIZONTAL DE CAPÍTULOS (HUD)
 ===================================== */
 
-.books-wrapper {
+.chapters-carousel-wrapper {
     width: 100%;
     max-width: 1100px;
+    position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.book-widget {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    border-radius: 20px;
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-    transition: all 0.3s ease;
-}
-
-.book-widget.open {
-    border-color: cyan;
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 8px 25px rgba(0, 255, 255, 0.12);
-}
-
-.book-widget.locked {
-    opacity: 0.5;
-    border-color: rgba(255, 255, 255, 0.08);
-}
-
-.book-widget-header {
-    padding: 25px;
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    cursor: pointer;
+    gap: 12px;
+    padding: 16px 12px;
+    border-radius: 22px;
+    background: rgba(6, 15, 24, 0.85);
+    border: 1px solid rgba(0, 255, 255, 0.28);
+    box-shadow: inset 0 0 25px rgba(0, 255, 255, 0.06);
+    box-sizing: border-box;
 }
 
-.book-widget-header:hover {
-    background: rgba(0, 255, 255, 0.03);
-}
-
-.book-toggle-icon {
-    font-size: 1.1rem;
+.carousel-arrow-btn {
+    flex: 0 0 42px;
+    height: 140px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 255, 255, 0.35);
+    background: rgba(0, 255, 255, 0.08);
     color: cyan;
+    font-size: 2rem;
     font-weight: bold;
-}
-
-/* Lista interna de Capítulos dentro do Livro */
-.chapters-list-container {
-    padding: 0 25px 25px 25px;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    border-top: 1px solid rgba(0, 255, 255, 0.15);
-}
-
-.chapter-card-item {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(0, 255, 255, 0.15);
-    border-radius: 15px;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-.chapter-select-card-header {
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: background 0.2s ease;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+    transition: all 0.2s ease;
 }
 
-.chapter-select-card-header:hover {
-    background: rgba(0, 255, 255, 0.06);
+.carousel-arrow-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.35);
 }
 
-.chapter-info {
+.chapters-horizontal-track {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 6px 4px;
+    scrollbar-width: none;
+}
+
+.chapters-horizontal-track::-webkit-scrollbar {
+    display: none;
+}
+
+.chapter-horizontal-card {
+    flex: 0 0 270px;
+    min-height: 175px;
+    scroll-snap-align: start;
+    background: linear-gradient(160deg, rgba(16, 38, 56, 0.9), rgba(7, 14, 22, 0.95));
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    border-radius: 18px;
+    padding: 18px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.chapter-info h2 {
-    margin: 0;
-    font-size: 1.3rem;
+.chapter-horizontal-card:hover:not(.coming-soon) {
+    border-color: cyan;
+    transform: translateY(-2px);
+}
+
+.chapter-horizontal-card.selected {
+    border-color: cyan;
+    box-shadow: 0 0 22px rgba(0, 255, 255, 0.3);
+    background: linear-gradient(160deg, rgba(0, 255, 255, 0.15), rgba(8, 18, 28, 0.95));
+}
+
+.chapter-horizontal-card.coming-soon {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.chapter-horizontal-card h2 {
+    margin: 4px 0;
+    font-size: 1.25rem;
     color: white;
 }
 
-.chapter-info p {
+.chapter-horizontal-card p {
     margin: 0;
-    color: #ccc;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    color: #c7d9e6;
+    line-height: 1.4;
+}
+
+.chapter-scenes-hint {
+    font-size: 0.78rem;
+    color: cyan;
+    font-weight: 600;
+    margin-top: auto;
 }
 
 /* =====================================
-   GRID DE CENAS
+   FAIXA HORIZONTAL DE CENAS DO CAPÍTULO
 ===================================== */
 
-.scenes-grid {
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 15px;
-    background: rgba(5, 8, 13, 0.4);
-    border-top: 1px solid rgba(0, 255, 255, 0.1);
+.chapter-scenes-drawer {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(8, 18, 28, 0.85);
+    border: 1px solid rgba(0, 255, 255, 0.22);
+    border-radius: 20px;
+    padding: 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.scenes-drawer-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #9adfff;
+    letter-spacing: 0.5px;
+}
+
+.scenes-horizontal-list {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.scenes-horizontal-list::-webkit-scrollbar {
+    display: none;
 }
 
 .scene-item-card {
+    flex: 0 0 245px;
+    scroll-snap-align: start;
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 255, 0.22);
+    border-radius: 14px;
     padding: 15px;
     display: flex;
     flex-direction: column;
@@ -170,12 +223,12 @@
     border-color: cyan;
     transform: translateY(-2px);
     background: rgba(0, 255, 255, 0.08);
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.18);
 }
 
 .scene-details h4 {
-    margin: 0 0 4px 0;
-    font-size: 1rem;
+    margin: 0 0 6px 0;
+    font-size: 0.98rem;
     color: white;
 }
 
@@ -184,80 +237,22 @@
     color: #9adfff;
 }
 
-.scene-item-card.locked-scene {
-    opacity: 0.5;
-    cursor: not-allowed;
-    border-color: rgba(255, 255, 255, 0.05);
-}
-
-.scene-item-card.locked-scene:hover {
-    transform: none;
-    border-color: rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.04);
-    box-shadow: none;
-}
-
-/* =====================================
-   GRID DE CAPÍTULOS ANTIGO
-===================================== */
-
-.chapters-grid {
-    width: 100%;
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(260px, 1fr)
-    );
-    gap: 20px;
-}
-
-.chapter-select-card {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 25px;
-    box-sizing: border-box;
-    backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.chapter-select-card:hover {
-    border-color: cyan;
-    transform: translateY(-4px);
-    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.15);
-}
-
 .chapter-number {
     color: cyan;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 1px;
-}
-
-.chapter-select-card h2 {
-    margin: 0;
-    font-size: 1.4rem;
-}
-
-.chapter-select-card p {
-    margin: 0;
-    color: #ccc;
-    line-height: 1.5;
+    text-transform: uppercase;
 }
 
 .play-chapter-btn {
-    width: max-content;
-    padding: 10px 20px;
-    border-radius: 25px;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 20px;
     border: 1px solid cyan;
-    background: rgba(0, 255, 255, 0.15);
+    background: rgba(0, 255, 255, 0.14);
     color: cyan;
+    font-size: 0.82rem;
     font-weight: bold;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
@@ -266,596 +261,4 @@
 .play-chapter-btn:hover {
     background: cyan;
     color: #05080d;
-}
-
-/* =====================================
-   LEITOR DE CAPÍTULO (LARGURA EXPANDIDA)
-===================================== */
-
-.chapter-reader-wrapper,
-.narrative-wrapper {
-    width: 100%;
-    max-width: 100vw;
-    min-height: calc(100vh - 70px);
-    padding: 10px 20px 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
-    overflow-x: hidden;
-    background: radial-gradient(
-        circle at top,
-        #123047,
-        #05080d 70%
-    );
-}
-
-/* =====================================
-   BARRA SUPERIOR E BOTÃO VOLTAR
-===================================== */
-
-.reader-top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 1050px;
-    margin: 10px auto 20px auto !important;
-    position: relative;
-    z-index: 2;
-    box-sizing: border-box;
-}
-
-.back-to-guide-btn {
-    padding: 8px 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.05);
-    color: #9adfff;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: 0.2s ease;
-}
-
-.back-to-guide-btn:hover {
-    background: rgba(0, 255, 255, 0.15);
-    border-color: cyan;
-    color: white;
-}
-
-.open-index-btn {
-    background: rgba(0, 255, 255, 0.1);
-    border: 1px solid rgba(0, 255, 255, 0.3);
-    color: cyan;
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.open-index-btn:hover {
-    background: rgba(0, 255, 255, 0.25);
-    border-color: cyan;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
-}
-
-/* =====================================
-   CHAPTER VIEWER E SCENE VIEWER CONTAINERS (EXPANDIDOS)
-===================================== */
-
-.chapter-viewer, 
-.scene-viewer {
-    width: 100%;
-    max-width: 1050px; /* Alargado para ocupar melhor as laterais */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-    box-sizing: border-box;
-}
-
-.chapter-card {
-    width: 100%;
-    max-width: 1050px;
-    box-sizing: border-box;
-    padding: 35px 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 255, 255, 0.25);
-    border-radius: 25px;
-    backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.scene-card-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    box-sizing: border-box;
-}
-
-.chapter-header {
-    width: 100%;
-    overflow-wrap: break-word;
-    text-align: center;
-}
-
-.chapter-label {
-    color: cyan;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-}
-
-.chapter-header h1 {
-    margin: 10px 0;
-    font-size: 2rem;
-}
-
-.chapter-header p {
-    color: #9adfff;
-    line-height: 1.6;
-}
-
-.error-card {
-    text-align: center;
-}
-
-/* =====================================
-   ESTILIZAÇÃO CORRIGIDA DOS TEXTOS DA CUTSCENE
-   (Espaçamento entre linhas otimizado e largura preenchida)
-===================================== */
-
-.chapter-card p,
-.chapter-reader-wrapper p,
-.chapter-viewer p,
-.scene-viewer p,
-.cutscene-text-container p,
-.scene-text-content p,
-.cutscene-description p,
-.cutscene-content {
-    width: 100% !important;
-    max-width: 100% !important;
-    position: relative !important;
-    transform: none !important;
-    margin: 14px 0 !important; /* Espaçamento vertical equilibrado entre parágrafos */
-    font-size: 1.1rem !important; /* Tamanho confortável para leitura */
-    line-height: 1.75 !important; /* Espaçamento entre linhas corrigido (nem muito perto, nem muito aberto) */
-    color: #e0f4ff !important;
-    text-align: justify !important; /* Justificado ou left para preencher melhor as laterais de forma elegante */
-    text-align-last: center;
-    font-weight: 400 !important;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8) !important;
-    word-break: break-word;
-    display: block !important;
-}
-
-/* Para telas maiores, centraliza alinhado se preferir, mas aproveitando o bloco inteiro */
-@media (min-width: 769px) {
-    .chapter-card p,
-    .chapter-reader-wrapper p,
-    .chapter-viewer p,
-    .scene-viewer p,
-    .cutscene-text-container p,
-    .scene-text-content p,
-    .cutscene-description p,
-    .cutscene-content {
-        text-align: left !important; /* Leitura estilo livro/artigo moderno preenchendo o card */
-        text-indent: 1.5em; /* Recuo elegante de parágrafo opcional */
-    }
-}
-
-.chapter-card h2,
-.chapter-card h3,
-.chapter-reader-wrapper h2,
-.chapter-reader-wrapper h3,
-.chapter-viewer h2,
-.chapter-viewer h3,
-.scene-viewer h2,
-.scene-viewer h3,
-.cutscene-player h3 {
-    text-align: center !important;
-    color: cyan !important;
-    font-size: 1.4rem !important;
-    margin: 15px 0 10px 0 !important;
-    letter-spacing: 1px !important;
-}
-
-/* =====================================
-   MÍDIAS DA CUTSCENE (LARGURA EXPANDIDA)
-===================================== */
-
-.cutscene-container,
-.cutscene-player {
-    width: 100%;
-    max-width: 1050px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
-}
-
-.cutscene-media-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.cutscene-video,
-.cutscene-image {
-    width: 100%;
-    max-height: 520px; /* Aumentado ligeiramente para aproveitar melhor a tela */
-    object-fit: contain;
-    border-radius: 15px;
-    border: 1px solid rgba(0, 255, 255, 0.3);
-}
-
-.audio-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-.cutscene-audio {
-    width: 100%;
-    max-width: 400px;
-}
-
-/* =====================================
-   CONTROLES DE CENA
-===================================== */
-
-.scene-controls {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    gap: 12px;
-    box-sizing: border-box;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 20px;
-}
-
-.scene-controls:has(.scene-button.next:only-child) {
-    justify-content: flex-end;
-}
-
-.scene-button {
-    padding: 12px 24px;
-    border-radius: 25px;
-    border: 1px solid rgba(0, 255, 255, 0.4);
-    background: rgba(0, 255, 255, 0.1);
-    color: cyan;
-    font-weight: bold;
-    font-size: 0.95rem;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex: 1;
-}
-
-.scene-button:hover {
-    background: cyan;
-    color: #05080d;
-    border-color: cyan;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
-}
-
-.scene-button.previous {
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #9adfff;
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.scene-button.previous:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    border-color: white;
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
-}
-
-/* =====================================
-   BOTÃO DE DESBLOQUEIO DE CONTEÚDO
-===================================== */
-
-.unlock-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin: 15px 0;
-}
-
-.unlock-button {
-    width: 100%;
-    max-width: 380px;
-    padding: 12px 24px;
-    border-radius: 20px;
-    border: 1px dashed cyan;
-    background: rgba(0, 255, 255, 0.08);
-    color: cyan;
-    font-weight: bold;
-    font-size: 0.95rem;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.unlock-button:hover:not(:disabled) {
-    background: rgba(0, 255, 255, 0.2);
-    border-style: solid;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.25);
-}
-
-.unlock-button.unlocked {
-    background: rgba(0, 255, 128, 0.15);
-    border: 1px solid #00ff80;
-    color: #00ff80;
-    border-style: solid;
-    cursor: default;
-    box-shadow: 0 0 15px rgba(0, 255, 128, 0.2);
-}
-
-.unlock-button:disabled {
-    opacity: 0.85;
-    cursor: not-allowed;
-}
-
-/* =====================================
-   DRAWER / MENU LATERAL DE CENAS E SUMÁRIO
-===================================== */
-
-.reader-drawer-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(5, 8, 13, 0.8);
-    backdrop-filter: blur(8px);
-    z-index: 100000;
-    display: flex;
-    justify-content: flex-end;
-    animation: fadeInOverlay 0.3s ease forwards;
-}
-
-.reader-drawer-content {
-    width: 350px;
-    max-width: 90%;
-    height: 100%;
-    background: rgba(11, 15, 25, 0.98);
-    border-left: 1px solid rgba(0, 255, 255, 0.2);
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    box-sizing: border-box;
-    animation: slideInDrawer 0.3s ease forwards;
-}
-
-.drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 15px;
-}
-
-.drawer-header h3 {
-    color: white;
-    font-size: 1rem;
-    margin: 0;
-    letter-spacing: 1px;
-}
-
-.close-drawer-btn {
-    background: transparent;
-    border: none;
-    color: #a0aec0;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.close-drawer-btn:hover {
-    color: cyan;
-}
-
-.drawer-chapter-info {
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.drawer-book-title {
-    font-size: 0.75rem;
-    color: cyan;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.drawer-chapter-info h4 {
-    color: white;
-    font-size: 1.1rem;
-    margin: 5px 0 0 0;
-}
-
-.drawer-scenes-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 15px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.drawer-list-title {
-    font-size: 0.7rem;
-    color: #a0aec0;
-    letter-spacing: 1.5px;
-    margin-bottom: 5px;
-}
-
-.drawer-scene-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: left;
-    width: 100%;
-}
-
-.drawer-scene-item:hover {
-    background: rgba(0, 255, 255, 0.05);
-    border-color: rgba(0, 255, 255, 0.2);
-}
-
-.drawer-scene-item.active {
-    background: rgba(0, 255, 255, 0.12);
-    border-color: cyan;
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
-}
-
-.scene-number-badge {
-    font-size: 0.75rem;
-    color: cyan;
-    font-weight: bold;
-    margin-bottom: 3px;
-}
-
-.scene-title-text {
-    font-size: 0.9rem;
-    color: white;
-}
-
-.drawer-footer {
-    padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.drawer-all-chapters-btn {
-    width: 100%;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.drawer-all-chapters-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-@keyframes fadeInOverlay {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes slideInDrawer {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
-}
-
-/* =====================================
-   RESPONSIVO
-===================================== */
-
-@media (max-width: 768px) {
-    .story-page-container,
-    .chapter-reader-wrapper,
-    .narrative-wrapper {
-        padding: 10px 10px 50px;
-    }
-
-    .chapter-guide-header h1 {
-        font-size: 1.7rem;
-    }
-
-    .chapters-grid,
-    .scenes-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .reader-top-bar {
-        padding: 0 5px;
-    }
-
-    .chapter-viewer,
-    .chapter-card {
-        max-width: 100%;
-        padding: 20px 15px; /* Margens laterais mais enxutas no celular para preencher a tela */
-    }
-
-    .chapter-header h1 {
-        font-size: 1.5rem;
-    }
-
-    .chapter-card p,
-    .chapter-reader-wrapper p,
-    .chapter-viewer p,
-    .scene-viewer p,
-    .cutscene-text-container p,
-    .scene-text-content p,
-    .cutscene-description p,
-    .cutscene-content {
-        text-align: left !important; /* No celular leitura alinhada à esquerda flui melhor sem espaçamento forçado */
-        text-indent: 0;
-        font-size: 1.05rem !important;
-        line-height: 1.65 !important;
-    }
-
-    .scene-controls {
-        flex-direction: column;
-    }
-
-    .scene-button {
-        width: 100%;
-    }
-}
-
-@media (max-width: 450px) {
-    .chapter-select-card,
-    .chapter-card-item {
-        padding: 15px;
-    }
-
-    .chapter-select-card h2,
-    .chapter-info h2 {
-        font-size: 1.2rem;
-    }
-
-    .unlock-button {
-        max-width: 100%;
-    }
 }
