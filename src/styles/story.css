@@ -35,13 +35,13 @@
 }
 
 .book-pill-btn span {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: #9adfff;
     letter-spacing: 0.5px;
 }
 
 .book-pill-btn strong {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     color: white;
 }
 
@@ -154,13 +154,13 @@
 
 .chapter-horizontal-card p {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: #c7d9e6;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .chapter-scenes-hint {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     color: cyan;
     font-weight: 600;
     margin-top: auto;
@@ -228,18 +228,18 @@
 
 .scene-details h4 {
     margin: 0 0 6px 0;
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: white;
 }
 
 .scene-details span {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: #9adfff;
 }
 
 .chapter-number {
     color: cyan;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: bold;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -247,12 +247,12 @@
 
 .play-chapter-btn {
     width: 100%;
-    padding: 9px 14px;
+    padding: 10px 14px;
     border-radius: 20px;
     border: 1px solid cyan;
     background: rgba(0, 255, 255, 0.14);
     color: cyan;
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     font-weight: bold;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
@@ -264,8 +264,17 @@
 }
 
 /* =====================================
-   PÁGINA DE LEITURA E CUTSCENES (RESTAURADO)
+   PÁGINA DE LEITURA E CUTSCENES
 ===================================== */
+
+.story-page,
+.story-reader-page,
+.reader-container,
+.story-reader-container,
+main {
+    max-width: 100%;
+    overflow-x: clip;
+}
 
 .story-page,
 .story-reader-page,
@@ -274,12 +283,13 @@
     width: 100%;
     max-width: 820px;
     margin: 0 auto;
-    padding: 24px 20px 80px;
+    padding: 20px 16px 84px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
     color: #e6f1f8;
+    font-size: 1.0625rem; /* 17px base */
 }
 
 .story-header,
@@ -287,14 +297,15 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-bottom: 16px;
+    padding-bottom: 14px;
     border-bottom: 1px solid rgba(0, 255, 255, 0.2);
 }
 
 .story-header h1,
 .chapter-reader-header h1 {
     margin: 0;
-    font-size: 1.85rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
     color: #ffffff;
     text-shadow: 0 0 14px rgba(0, 255, 255, 0.35);
 }
@@ -302,22 +313,22 @@
 .story-subtitle,
 .chapter-synopsis {
     margin: 0;
-    font-size: 0.95rem;
-    color: #9adfff;
-    line-height: 1.5;
+    font-size: 1rem;
+    color: #b4e6ff;
+    line-height: 1.55;
 }
 
 .scene-container,
 .scene-block,
 .story-scene {
-    background: rgba(8, 18, 28, 0.78);
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    border-radius: 18px;
-    padding: 20px;
+    background: rgba(8, 18, 28, 0.82);
+    border: 1px solid rgba(0, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 18px 16px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
@@ -325,91 +336,84 @@
 .scene-block h2,
 .scene-block h3 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
     color: cyan;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
 }
 
+/* Texto de leitura bem legível no mobile e no desktop */
 .story-text,
 .scene-text,
-.scene-block p {
+.scene-block p,
+.story-page p,
+.reader-container p {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.125rem; /* 18px */
     line-height: 1.75;
-    color: #dce9f2;
-    text-align: justify;
+    color: #e8f2f8;
+    text-align: left;
+    overflow-wrap: break-word;
 }
 
-/* Enquadramento seguro dos vídeos na leitura */
+/* Limite de altura real para qualquer <video> na página */
+video {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    max-height: 300px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #000000;
+}
+
 .video-wrapper,
 .scene-video-wrapper,
 .cutscene-container {
     width: 100%;
     max-width: 100%;
+    max-height: 316px;
+    padding: 8px;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 255, 255, 0.28);
     background: #03070c;
-    box-shadow: 0 0 20px rgba(0, 255, 255, 0.12);
-}
-
-.story-page video,
-.story-reader-page video,
-.reader-container video,
-.story-reader-container video,
-.scene-video,
-.story-video {
-    display: block;
-    width: 100%;
-    max-height: 460px;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    background: #000000;
-    border-radius: 12px;
-}
-
-.story-nav-footer,
-.reader-navigation {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-top: 12px;
+    justify-content: center;
 }
 
-.story-nav-btn,
-.back-to-chapters-btn {
-    padding: 10px 18px;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 255, 255, 0.4);
-    background: rgba(0, 255, 255, 0.1);
-    color: cyan;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.story-nav-btn:hover,
-.back-to-chapters-btn:hover {
-    background: cyan;
-    color: #05080d;
-}
-
-@media (max-width: 600px) {
+@media (min-width: 768px) {
     .story-page,
     .story-reader-page,
     .reader-container,
     .story-reader-container {
-        padding: 16px 14px 72px;
+        padding: 28px 24px 96px;
     }
 
-    .story-page video,
-    .story-reader-page video,
-    .reader-container video,
-    .story-reader-container video,
-    .scene-video,
-    .story-video {
-        max-height: 260px;
+    .story-header h1,
+    .chapter-reader-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .story-text,
+    .scene-text,
+    .scene-block p,
+    .story-page p,
+    .reader-container p {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+    video {
+        max-height: 440px;
+    }
+
+    .video-wrapper,
+    .scene-video-wrapper,
+    .cutscene-container {
+        max-height: 460px;
     }
 }
