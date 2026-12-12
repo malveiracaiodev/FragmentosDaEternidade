@@ -1,4 +1,18 @@
 /* =====================================
+   ROLAGEM APENAS NA TELA (SEM SCROLL EM CARDS)
+===================================== */
+
+html,
+body,
+#root {
+    height: auto !important;
+    min-height: 100dvh;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: clip;
+}
+
+/* =====================================
    SELETOR HORIZONTAL DE LIVROS
 ===================================== */
 
@@ -264,16 +278,25 @@
 }
 
 /* =====================================
-   PÁGINA DE LEITURA E CUTSCENES
+   PÁGINA DE LEITURA: TUDO ABERTO, ROLAGEM SÓ NA TELA
 ===================================== */
 
 .story-page,
 .story-reader-page,
 .reader-container,
 .story-reader-container,
-main {
-    max-width: 100%;
-    overflow-x: clip;
+main,
+.scene-container,
+.scene-block,
+.story-scene,
+.story-text,
+.scene-text,
+.scene-block p,
+.story-page p,
+.reader-container p {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
 }
 
 .story-page,
@@ -283,13 +306,13 @@ main {
     width: 100%;
     max-width: 820px;
     margin: 0 auto;
-    padding: 20px 16px 84px;
+    padding: 20px 16px 96px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 20px;
     color: #e6f1f8;
-    font-size: 1.0625rem; /* 17px base */
+    font-size: 1.0625rem;
 }
 
 .story-header,
@@ -342,21 +365,21 @@ main {
     letter-spacing: 0.3px;
 }
 
-/* Texto de leitura bem legível no mobile e no desktop */
 .story-text,
 .scene-text,
 .scene-block p,
 .story-page p,
 .reader-container p {
     margin: 0;
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
     line-height: 1.75;
     color: #e8f2f8;
     text-align: left;
     overflow-wrap: break-word;
+    white-space: normal;
 }
 
-/* Limite de altura real para qualquer <video> na página */
+/* Vídeos totalmente visíveis e bem enquadrados dentro do fluxo da tela */
 video {
     display: block;
     max-width: 100%;
@@ -373,10 +396,11 @@ video {
 .cutscene-container {
     width: 100%;
     max-width: 100%;
-    max-height: 316px;
+    height: auto !important;
+    max-height: none !important;
     padding: 8px;
     border-radius: 14px;
-    overflow: hidden;
+    overflow: visible !important;
     box-sizing: border-box;
     border: 1px solid rgba(0, 255, 255, 0.28);
     background: #03070c;
@@ -385,12 +409,39 @@ video {
     justify-content: center;
 }
 
+.story-nav-footer,
+.reader-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.story-nav-btn,
+.back-to-chapters-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    background: rgba(0, 255, 255, 0.1);
+    color: cyan;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.story-nav-btn:hover,
+.back-to-chapters-btn:hover {
+    background: cyan;
+    color: #05080d;
+}
+
 @media (min-width: 768px) {
     .story-page,
     .story-reader-page,
     .reader-container,
     .story-reader-container {
-        padding: 28px 24px 96px;
+        padding: 28px 24px 104px;
     }
 
     .story-header h1,
@@ -409,11 +460,5 @@ video {
 
     video {
         max-height: 440px;
-    }
-
-    .video-wrapper,
-    .scene-video-wrapper,
-    .cutscene-container {
-        max-height: 460px;
     }
 }
